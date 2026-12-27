@@ -2,7 +2,6 @@ module Main
 
 import web.Router
 import web.Web
-import json.Json
 import json.JsonDecode
 import json.JsonNumber
 
@@ -37,27 +36,33 @@ let delay clock ctx =
 echo : Web.HttpHandler 'e
 let echo ctx = Web.byteStream ctx.request.body ctx
 
-// Reversing and then rotating right by k puts input (n - 1 - i + k) mod n
-// at position i. Visit the nested value at that index exactly once.
-reorder : Int -> Json.Value -> Json.Value
-let reorder k value =
-  match value with
-  | Json.Object fields -> Json.Object (Array.map (reorderField k) fields)
-  | Json.Array values ->
-    let n = Array.length values
-    if n = 0 then
-      value
-    else
-      let shift = k % n
-      let element i = reorder k (Array.unsafeGet ((n - 1 - i + shift) % n) values)
-      Json.Array (Array.init n element)
-  | _ -> value
+// Preserve the default decoder's error location on invalid JSON or duplicate keys.
+let explain bytes =
+  match JsonDecode.fromBytes JsonDecode.value bytes with
+  | Err error -> Err (JsonDecode.readErrorToString error)
+  | Ok _ -> Err "unsupported JSON document"
 
-let reorderField k field =
-  let (key, value) = field
-  (key, reorder k value)
-example: Result.map (reorder 2) (Json.parse "[1,2,3,4]") = Json.parse "[2,1,4,3]"
-example: Result.map (reorder 0) (Json.parse "{\"x\":[[],[1,true,null]]}") = Json.parse "{\"x\":[[null,true,1],[]]}"
+let document bytes =
+  match JsonDocument.parseBytes bytes with
+  | Err _ -> explain bytes
+  | Ok doc -> if JsonDocument.hasUniqueNames doc then Ok doc else explain bytes
+
+// For each output position, undo the rotation and then the reversal.
+let permute k doc =
+  let source n i = (n - 1 - i + k % n) % n
+  JsonDocument.permuteArrays source doc
+
+let reordered k text =
+  match JsonDocument.parse text with
+  | Err _ -> None
+  | Ok doc -> Result.toOption (Result.map JsonDocument.toString (permute k doc))
+example: reordered 2 "[1,2,3,4]" = Some "[2,1,4,3]"
+example: reordered 0 "{\"x\":[[],[1,true,null]]}" = Some "{\"x\":[[null,true,1],[]]}"
+
+let reorder k doc =
+  match permute k doc with
+  | Ok updated -> Web.jsonUsing JsonDocument.toBytes updated
+  | Err _ -> Web.badRequest "invalid permutation"
 
 roundTrip : Web.HttpHandler 'e
 let roundTrip ctx =
@@ -66,47 +71,73 @@ let roundTrip ctx =
     if k < 0 || k > 999999999 then
       Web.badRequest "k out of range" ctx
     else
-      Web.bindJson JsonDecode.value (fun value -> Web.json (reorder k value)) ctx
+      Web.bindJsonUsing document (reorder k) ctx
   | None -> Web.badRequest "expected an integer k" ctx
 
-// Keep the dataset as decoded values. Each request adds its own totals and
-// Web.json serializes the complete document, including the original fields.
-type Item = { fields : Array (String * Json.Value), price : Int, quantity : Int }
+// Copy decoded object members so the original document can be released.
+type Table = { fields : Array JsonDocument.Members, prices : Array Int, quantities : Array Int }
 
-let item price quantity fields = {
-  fields = Array.fromList fields,
-  price = price,
-  quantity = quantity
-}
+let integer name row =
+  match JsonDocument.field name row |> Option.andThen JsonDocument.numberText with
+  | None -> None
+  | Some token ->
+    match JsonNumber.fromString token with
+    | Ok number -> Result.toOption (JsonNumber.toInt number)
+    | Err _ -> None
 
-dataset : JsonDecode.Decoder (Array Item)
-let dataset =
-  let price = JsonDecode.field "price" JsonDecode.int
-  let quantity = JsonDecode.field "quantity" JsonDecode.int
-  let fields = JsonDecode.keyValuePairs JsonDecode.value
-  JsonDecode.array (JsonDecode.andMap fields (JsonDecode.map2 item price quantity))
+let collect root count pos fields prices quantities =
+  if pos = count then
+    Ok { fields = fields, prices = prices, quantities = quantities }
+  else
+    match JsonDocument.element pos root with
+    | None -> Err "expected an array"
+    | Some entry ->
+      match (JsonDocument.members entry, integer "price" entry, integer "quantity" entry) with
+      | (Some members, Some price, Some quantity) ->
+        collect root count (pos + 1) (Array.push (JsonDocument.copyMembers members) fields) (Array.push price prices) (Array.push quantity quantities)
+      | _ -> Err "invalid product"
 
-let number n = Json.Number (JsonNumber.fromInt n)
+let dataset bytes =
+  match document bytes with
+  | Err message -> Err message
+  | Ok doc ->
+    let root = JsonDocument.root doc
+    if JsonDocument.kind root = JsonDocument.ArrayKind then
+      let length = Option.withDefault 0 (JsonDocument.length root)
+      collect root length 0 (Array.withCapacity length) (Array.withCapacity length) (Array.withCapacity length)
+    else
+      Err "expected an array"
 
-let withTotal multiplier row =
-  let total = row.price * row.quantity * multiplier
-  Json.Object (Array.push ("total", number total) row.fields)
-
+// Only the input columns are shared. Compute each total and encode all fields
+// for this request, including the fields that have no calculated values.
+page : Table -> Int -> Int -> Option JsonDocument.Value
 let page rows count multiplier =
-  let items = Array.map (withTotal multiplier) (Array.take count rows)
-  Json.Object [| ("items", Json.Array items), ("count", number count) |]
+  let prices = rows.prices
+  let quantities = rows.quantities
+  let totals =
+    Array.init count (fun i -> Array.unsafeGet i prices * Array.unsafeGet i quantities * multiplier)
+  let columns = [| JsonDocument.ObjectColumn rows.fields, JsonDocument.IntColumn "total" totals |]
+  match JsonDocument.rows count columns with
+  | None -> None
+  | Some items ->
+    Some (JsonDocument.Object [|
+      JsonDocument.Field "items" items,
+      JsonDocument.Field "count" (JsonDocument.Integer count)
+    |])
 
-products : Array Item -> Web.HttpHandler 'e
+products : Table -> Web.HttpHandler 'e
 let products rows ctx =
   match (Web.intParam "count" ctx, queryInt "m" ctx) with
   | (Some count, Some multiplier) ->
-    if count < 1 || count > Array.length rows then
+    if count < 1 || count > Array.length rows.fields then
       Web.badRequest "count out of range" ctx
     else
-      Web.json (page rows count multiplier) ctx
+      match page rows count multiplier with
+      | None -> Web.Fail "invalid table"
+      | Some value -> Web.jsonUsing JsonDocument.encode value ctx
   | _ -> Web.badRequest "expected integers count and m" ctx
 
-routes : Clock -> Array Item -> Web.HttpHandler { Clock }
+routes : Clock -> Table -> Web.HttpHandler { Clock }
 let routes clock rows = Router.router (Web.notFound "Not found") [
   Router.get [
     Router.route "/baseline11" baseline,
@@ -131,8 +162,8 @@ let serve runtime =
   match (read runtime.fs "/data/dataset.json", read runtime.fs "/certs/server.crt", read runtime.fs "/certs/server.key") with
   | (Err error, _, _) | (_, Err error, _) | (_, _, Err error) -> Err error
   | (Ok data, Ok cert, Ok key) ->
-    match JsonDecode.fromBytes dataset data with
-    | Err error -> Err (JsonDecode.readErrorToString error)
+    match dataset data with
+    | Err error -> Err error
     | Ok rows ->
       let app = routes runtime.clock rows
       let http _ = Web.serve runtime 8080 app

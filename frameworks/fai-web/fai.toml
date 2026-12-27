@@ -5,11 +5,11 @@ lock-targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"]
 name = "fai-web-arena"
 version = "0.1.0"
 publish = false
-fai-version = "^0.2.0"
+fai-version = "^0.3.1"
 
 [toolchain]
-version = "0.2.0"
+version = "0.3.1"
 
 [dependencies]
-web = { git = "https://github.com/Krzysztof-Cieslak/fai.git", subdir = "packages/web", version = "0.2.1" }
-json = { git = "https://github.com/Krzysztof-Cieslak/fai.git", subdir = "packages/json", version = "0.1.1" }
+web = { git = "https://github.com/Krzysztof-Cieslak/fai.git", subdir = "packages/web", version = "0.2.2" }
+json = { git = "https://github.com/Krzysztof-Cieslak/fai.git", subdir = "packages/json", version = "0.1.2" }

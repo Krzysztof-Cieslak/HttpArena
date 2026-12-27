@@ -4,10 +4,10 @@ resolver-version = 1
 context = "shared"
 
 [[packages]]
-id = "p-2c80a9ae0ffe9a40b364e3d6ebd201781dd577798da11dbc3c8f8edc4dd1dded"
-version = "0.1.1"
-manifest-fingerprint = "blake3:a98d8d478f8d2fcf70e940a79f3ccb15d718d88ab45c474560ee803ff5261f23"
-checksum = "blake3:aac2212cef2fe3565cc8208e6ee27bde89dfb13e40f36f2cfd46d93b2a3d9322"
+id = "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52"
+version = "0.1.2"
+manifest-fingerprint = "blake3:1cc726d394a0781cebe5a23616b5e9322ffe2ebe3354c6c5fd4cefd8b3b01cea"
+checksum = "blake3:6609bed397c66ceaeae951f849190350652f29d6d9088c506809b13d51c4a802"
 released = true
 
 [packages.logical]
@@ -17,29 +17,13 @@ subdir = "packages/json"
 [packages.source]
 git = "https://github.com/krzysztof-cieslak/fai.git"
 subdir = "packages/json"
-rev = "sha1:0917a19969d170b8a7b9fdc8ed890148e24b3d56"
+rev = "sha1:d749c34c4c0e6932ad51c2d372ffa1411ddc886d"
 
 [[packages]]
-id = "p-7ec02450cd684588c7439dd884967c4fd505eca1af8edaaa7f6ff9c715d45232"
-version = "0.1.1"
-manifest-fingerprint = "blake3:195d973c60575d0928271382305c200adc8f4edc2a6b0abcf222bd68c3b895a1"
-checksum = "blake3:e8620c970a4481bd2349e48c2a527bbe2e901bfed7fec767466c40918fcaffce"
-released = true
-
-[packages.logical]
-git = "https://github.com/krzysztof-cieslak/fai.git"
-subdir = "packages/sse"
-
-[packages.source]
-git = "https://github.com/krzysztof-cieslak/fai.git"
-subdir = "packages/sse"
-rev = "sha1:0917a19969d170b8a7b9fdc8ed890148e24b3d56"
-
-[[packages]]
-id = "p-8c5a1da5823c6c83818c77289aa688ab08fd4c87c1d133a0c8f84dab4e5f4006"
-version = "0.1.1"
-manifest-fingerprint = "blake3:195d973c60575d0928271382305c200adc8f4edc2a6b0abcf222bd68c3b895a1"
-checksum = "blake3:fe2e7a21d544bdb05b785d6d728748b491baf0f8f173eaf254a4af1f84f720c0"
+id = "p-784992813d07b65bf4a74fffa2e3c0b84a2c76a1f1ac98b3f903dc1a2c91c8dc"
+version = "0.1.2"
+manifest-fingerprint = "blake3:f0d8412641914ae0240f2ff6976685728e24e2a14084869f26281b887fdd8771"
+checksum = "blake3:32260209764f6face55699b276f4c9544f2c8cb72658d2a99c7136a91fc2c430"
 released = true
 
 [packages.logical]
@@ -49,123 +33,139 @@ subdir = "packages/compression"
 [packages.source]
 git = "https://github.com/krzysztof-cieslak/fai.git"
 subdir = "packages/compression"
-rev = "sha1:0917a19969d170b8a7b9fdc8ed890148e24b3d56"
+rev = "sha1:d749c34c4c0e6932ad51c2d372ffa1411ddc886d"
 
 [[packages]]
-id = "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab"
-version = "0.2.1"
-manifest-fingerprint = "blake3:000284a3d7a440a9d5ade02230e71eff8c954f1e825e812b75de363d3ffc6ef9"
-checksum = "blake3:e4a6ba89e4a01ff37aac118aa1e40ed407360bc4f9c5dd929031b48a0e793e8e"
-released = true
-
-[packages.logical]
-git = "https://github.com/krzysztof-cieslak/fai.git"
-subdir = "packages/web"
-
-[packages.source]
-git = "https://github.com/krzysztof-cieslak/fai.git"
-subdir = "packages/web"
-rev = "sha1:2a7879fdada1b814ee496508c92d996c5bf70db2"
-
-[[packages]]
-id = "p-bef13cca4f1be2a4d36652b7d112779e25e778ed38928d9d3e1881ddd1ece9ec"
+id = "p-7b104f298635e3bfeeabb095898e86d5e72726289aa460b8292a42dfcd040a4c"
 version = "0.1.0"
-manifest-fingerprint = "blake3:528483481353597de612d004755dc950ebf503adef1299bd2dbfeca98e09f2ed"
+manifest-fingerprint = "blake3:08d4a352cd3d0d78770e75396174371ecc2d2b0f79a1bda451223563b691d211"
 
 [packages.logical]
 path = "."
 
 [packages.source]
 path = "."
+
+[[packages]]
+id = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
+version = "0.2.2"
+manifest-fingerprint = "blake3:7c03bc92ef036b669432463ea3d6f897455ebba487eda69e687a37893c647cde"
+checksum = "blake3:45f69270ccce49d44465713157cc6a6df15a2a40bebc06aa8cbff72d84df0123"
+released = true
+
+[packages.logical]
+git = "https://github.com/krzysztof-cieslak/fai.git"
+subdir = "packages/web"
+
+[packages.source]
+git = "https://github.com/krzysztof-cieslak/fai.git"
+subdir = "packages/web"
+rev = "sha1:d749c34c4c0e6932ad51c2d372ffa1411ddc886d"
+
+[[packages]]
+id = "p-e09f975677c9d51b34ea442215ef567288d2dc998300f941486f61a5a2afa3e1"
+version = "0.1.2"
+manifest-fingerprint = "blake3:f0d8412641914ae0240f2ff6976685728e24e2a14084869f26281b887fdd8771"
+checksum = "blake3:b27e45ef1952f12028f202ae5935d0358c9336a4eecbc9a8e7f2760585820eef"
+released = true
+
+[packages.logical]
+git = "https://github.com/krzysztof-cieslak/fai.git"
+subdir = "packages/sse"
+
+[packages.source]
+git = "https://github.com/krzysztof-cieslak/fai.git"
+subdir = "packages/sse"
+rev = "sha1:d749c34c4c0e6932ad51c2d372ffa1411ddc886d"
 
 [[graphs]]
 id = "g-7eb45546b72174e1dc51725404a6c11a80219521769eb6967383521e5096b750"
 root = "."
 target = "aarch64-unknown-linux-gnu"
-root-package = "p-bef13cca4f1be2a4d36652b7d112779e25e778ed38928d9d3e1881ddd1ece9ec"
-input-fingerprint = "blake3:6c36a4b22a2714b6b20e60a924440fd9a6a19a1bff85643971a4a7e63542dcac"
+root-package = "p-7b104f298635e3bfeeabb095898e86d5e72726289aa460b8292a42dfcd040a4c"
+input-fingerprint = "blake3:5ecb38aa4852203a7a6c4be6fb3a106beeb03897565faf6441a52dea6f532a29"
 packages = [
-    "p-2c80a9ae0ffe9a40b364e3d6ebd201781dd577798da11dbc3c8f8edc4dd1dded",
-    "p-7ec02450cd684588c7439dd884967c4fd505eca1af8edaaa7f6ff9c715d45232",
-    "p-8c5a1da5823c6c83818c77289aa688ab08fd4c87c1d133a0c8f84dab4e5f4006",
-    "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab",
-    "p-bef13cca4f1be2a4d36652b7d112779e25e778ed38928d9d3e1881ddd1ece9ec",
+    "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52",
+    "p-784992813d07b65bf4a74fffa2e3c0b84a2c76a1f1ac98b3f903dc1a2c91c8dc",
+    "p-7b104f298635e3bfeeabb095898e86d5e72726289aa460b8292a42dfcd040a4c",
+    "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442",
+    "p-e09f975677c9d51b34ea442215ef567288d2dc998300f941486f61a5a2afa3e1",
 ]
 branches = []
-resolved-with = "0.2.0"
+resolved-with = "0.3.1"
 
 [[graphs.edges]]
-from = "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab"
-alias = "compression"
-kind = "normal"
-to = "p-8c5a1da5823c6c83818c77289aa688ab08fd4c87c1d133a0c8f84dab4e5f4006"
-
-[[graphs.edges]]
-from = "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab"
+from = "p-7b104f298635e3bfeeabb095898e86d5e72726289aa460b8292a42dfcd040a4c"
 alias = "json"
 kind = "normal"
-to = "p-2c80a9ae0ffe9a40b364e3d6ebd201781dd577798da11dbc3c8f8edc4dd1dded"
+to = "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52"
 
 [[graphs.edges]]
-from = "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab"
-alias = "sse"
-kind = "normal"
-to = "p-7ec02450cd684588c7439dd884967c4fd505eca1af8edaaa7f6ff9c715d45232"
-
-[[graphs.edges]]
-from = "p-bef13cca4f1be2a4d36652b7d112779e25e778ed38928d9d3e1881ddd1ece9ec"
-alias = "json"
-kind = "normal"
-to = "p-2c80a9ae0ffe9a40b364e3d6ebd201781dd577798da11dbc3c8f8edc4dd1dded"
-
-[[graphs.edges]]
-from = "p-bef13cca4f1be2a4d36652b7d112779e25e778ed38928d9d3e1881ddd1ece9ec"
+from = "p-7b104f298635e3bfeeabb095898e86d5e72726289aa460b8292a42dfcd040a4c"
 alias = "web"
 kind = "normal"
-to = "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab"
+to = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
+
+[[graphs.edges]]
+from = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
+alias = "compression"
+kind = "normal"
+to = "p-784992813d07b65bf4a74fffa2e3c0b84a2c76a1f1ac98b3f903dc1a2c91c8dc"
+
+[[graphs.edges]]
+from = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
+alias = "json"
+kind = "normal"
+to = "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52"
+
+[[graphs.edges]]
+from = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
+alias = "sse"
+kind = "normal"
+to = "p-e09f975677c9d51b34ea442215ef567288d2dc998300f941486f61a5a2afa3e1"
 
 [[graphs]]
 id = "g-919abc5cc699cc5ac1f4baef9c03eb2f91fc153d8395856a61c5df9167668181"
 root = "."
 target = "x86_64-unknown-linux-gnu"
-root-package = "p-bef13cca4f1be2a4d36652b7d112779e25e778ed38928d9d3e1881ddd1ece9ec"
-input-fingerprint = "blake3:3a8bc9b689413289e27eabfd5a67b8b546fd7d4447253856c9c0098b3728a93f"
+root-package = "p-7b104f298635e3bfeeabb095898e86d5e72726289aa460b8292a42dfcd040a4c"
+input-fingerprint = "blake3:3230480c3b21950c04957fdc565a90c360cabb40a80fbd0266f65804857fbf10"
 packages = [
-    "p-2c80a9ae0ffe9a40b364e3d6ebd201781dd577798da11dbc3c8f8edc4dd1dded",
-    "p-7ec02450cd684588c7439dd884967c4fd505eca1af8edaaa7f6ff9c715d45232",
-    "p-8c5a1da5823c6c83818c77289aa688ab08fd4c87c1d133a0c8f84dab4e5f4006",
-    "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab",
-    "p-bef13cca4f1be2a4d36652b7d112779e25e778ed38928d9d3e1881ddd1ece9ec",
+    "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52",
+    "p-784992813d07b65bf4a74fffa2e3c0b84a2c76a1f1ac98b3f903dc1a2c91c8dc",
+    "p-7b104f298635e3bfeeabb095898e86d5e72726289aa460b8292a42dfcd040a4c",
+    "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442",
+    "p-e09f975677c9d51b34ea442215ef567288d2dc998300f941486f61a5a2afa3e1",
 ]
 branches = []
-resolved-with = "0.2.0"
+resolved-with = "0.3.1"
 
 [[graphs.edges]]
-from = "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab"
-alias = "compression"
-kind = "normal"
-to = "p-8c5a1da5823c6c83818c77289aa688ab08fd4c87c1d133a0c8f84dab4e5f4006"
-
-[[graphs.edges]]
-from = "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab"
+from = "p-7b104f298635e3bfeeabb095898e86d5e72726289aa460b8292a42dfcd040a4c"
 alias = "json"
 kind = "normal"
-to = "p-2c80a9ae0ffe9a40b364e3d6ebd201781dd577798da11dbc3c8f8edc4dd1dded"
+to = "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52"
 
 [[graphs.edges]]
-from = "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab"
-alias = "sse"
-kind = "normal"
-to = "p-7ec02450cd684588c7439dd884967c4fd505eca1af8edaaa7f6ff9c715d45232"
-
-[[graphs.edges]]
-from = "p-bef13cca4f1be2a4d36652b7d112779e25e778ed38928d9d3e1881ddd1ece9ec"
-alias = "json"
-kind = "normal"
-to = "p-2c80a9ae0ffe9a40b364e3d6ebd201781dd577798da11dbc3c8f8edc4dd1dded"
-
-[[graphs.edges]]
-from = "p-bef13cca4f1be2a4d36652b7d112779e25e778ed38928d9d3e1881ddd1ece9ec"
+from = "p-7b104f298635e3bfeeabb095898e86d5e72726289aa460b8292a42dfcd040a4c"
 alias = "web"
 kind = "normal"
-to = "p-99f9ef48f0d6455dcef4f9e56abcf8485d8b0635867bf9e2b8f7e7aea3b5fbab"
+to = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
+
+[[graphs.edges]]
+from = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
+alias = "compression"
+kind = "normal"
+to = "p-784992813d07b65bf4a74fffa2e3c0b84a2c76a1f1ac98b3f903dc1a2c91c8dc"
+
+[[graphs.edges]]
+from = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
+alias = "json"
+kind = "normal"
+to = "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52"
+
+[[graphs.edges]]
+from = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
+alias = "sse"
+kind = "normal"
+to = "p-e09f975677c9d51b34ea442215ef567288d2dc998300f941486f61a5a2afa3e1"

@@ -1,7 +1,7 @@
 # Fai Web
 
-[Web 0.2.1](https://github.com/Krzysztof-Cieslak/fai/tree/packages/web/v0.2.1/packages/web)
-is a functional web framework for [Fai 0.2.0](https://github.com/Krzysztof-Cieslak/fai/releases/tag/v0.2.0).
+[Web 0.2.2](https://github.com/Krzysztof-Cieslak/fai/tree/packages/web/v0.2.2/packages/web)
+is a functional web framework for [Fai 0.3.1](https://github.com/Krzysztof-Cieslak/fai/releases/tag/v0.3.1).
 The Docker build compiles [the application](src/Main.fai) ahead of time with
 `fai build --locked --release`. The runtime image contains one native executable.
 It uses the default worker count, socket settings, and HTTP and TLS configuration.
@@ -14,14 +14,23 @@ key mounted at `/certs/server.crt` and `/certs/server.key`.
 | --- | --- |
 | `GET` and `POST /baseline11?a=…&b=…` | Read the query parameters with `Web.query`, add the integer POST body when present, and return the sum with `Web.text`. |
 | `GET /delay/{ms}` | Read the path parameter with `Web.intParam`, wait with `Clock.sleep`, and return the duration. |
-| `POST /json?k=…` | `Web.bindJson` decodes a dynamic document. Reverse and rotate every array, then serialize the result with `Web.json`. |
-| `GET /json/{count}?m=…` | Select the first `count` items, compute `price × quantity × m` per item, and return the full document with `Web.json`. The framework's `Web.gzip` middleware negotiates compression per request. |
+| `POST /json?k=…` | `Web.bindJsonUsing` reads a dynamic `JsonDocument`. Reverse and rotate every array, then write the complete result with `Web.jsonUsing JsonDocument.toBytes`. |
+| `GET /json/{count}?m=…` | Select the first `count` items, compute `price × quantity × m` per item, and return the full document with `Web.jsonUsing JsonDocument.encode`. `Web.gzip` negotiates compression per request at the default level. |
 | `POST /echo` | Return the received bytes through `Web.byteStream`, using the server's normal HTTP framing. |
 
-The server reads `/data/dataset.json` once at startup as decoded values. Every
-response is built for its request. The application uses Web's default
-[JSON library](https://github.com/Krzysztof-Cieslak/fai/tree/packages/json/v0.1.1/packages/json).
-`fai.lock` records the released sources for the Linux builds.
+Fai's standard [JsonDocument](https://github.com/Krzysztof-Cieslak/fai/blob/v0.3.1/std/primitives/JsonDocument.fai)
+parser owns decoded keys and strings. Each POST parses a new document,
+checks for duplicate names and permutes its arrays at every depth.
+Web handles media types, request bodies, errors and response headers.
+
+At startup the application reads `/data/dataset.json`, copies each product's
+decoded fields and extracts prices and quantities as integers. On every GET
+it builds a fresh column of totals. `JsonDocument.rows` combines the two
+columns, and the standard serializer writes every field of every selected
+item. The application keeps no serialized items or compressed responses.
+The [JSON package](https://github.com/Krzysztof-Cieslak/fai/tree/packages/json/v0.1.2/packages/json)
+provides checked integer conversion and diagnostic messages. `fai.lock`
+pins all four packages for Linux x86-64 and ARM64.
 
 From the HttpArena repository root on Linux with Docker:
 
