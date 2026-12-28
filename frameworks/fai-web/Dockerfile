@@ -3,9 +3,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates curl gcc git libc6-dev \
     && rm -rf /var/lib/apt/lists/*
 ENV FAI_HOME=/opt/fai PATH=/opt/fai/bin:$PATH
-RUN curl -fsSL --retry 3 https://github.com/Krzysztof-Cieslak/fai/releases/download/v0.3.1/install.sh -o /tmp/install.sh \
-    && echo '3d50281cd2b5d3a5c320c7d42b10fa40fa2c2257d13184444e4e23193b690c26  /tmp/install.sh' | sha256sum -c - \
-    && sh /tmp/install.sh --version 0.3.1 --no-modify-path
+RUN curl -fsSL --retry 3 https://github.com/Krzysztof-Cieslak/fai/releases/download/v0.3.2/install.sh -o /tmp/install.sh \
+    && echo '57357d5778c64ee0da05c8f6bcc7aadc1bbde28bea57ec20ca0671e8f62fb17a  /tmp/install.sh' | sha256sum -c - \
+    && sh /tmp/install.sh --version 0.3.2 --no-modify-path
 
 FROM compiler AS build
 WORKDIR /app

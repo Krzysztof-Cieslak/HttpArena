@@ -29,8 +29,11 @@ let delay clock ctx =
     if ms < 0 then
       Web.badRequest "negative delay" ctx
     else
-      let waited = clock.sleep ms
-      Web.text (Int.toString ms) ctx
+      let payload = Bytes.fromString (Int.toString ms)
+      let reply = Http.response 200 (Http.delayedBody clock ms payload)
+      let headers =
+        ctx.response.headers |> Headers.remove "Content-Length" |> Headers.set "Content-Type" "text/plain; charset=utf-8"
+      Web.Halt { ctx with response = { reply with headers = headers } }
   | None -> Web.badRequest "expected milliseconds" ctx
 
 echo : Web.HttpHandler 'e

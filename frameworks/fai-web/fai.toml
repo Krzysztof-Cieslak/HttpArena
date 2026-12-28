@@ -5,10 +5,10 @@ lock-targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"]
 name = "fai-web-arena"
 version = "0.1.0"
 publish = false
-fai-version = "^0.3.1"
+fai-version = "^0.3.2"
 
 [toolchain]
-version = "0.3.1"
+version = "0.3.2"
 
 [dependencies]
 web = { git = "https://github.com/Krzysztof-Cieslak/fai.git", subdir = "packages/web", version = "0.2.2" }
