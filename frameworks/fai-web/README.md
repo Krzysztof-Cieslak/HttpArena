@@ -1,7 +1,7 @@
 # Fai Web
 
 [Web 0.2.2](https://github.com/Krzysztof-Cieslak/fai/tree/packages/web/v0.2.2/packages/web)
-is a functional web framework for [Fai 0.3.2](https://github.com/Krzysztof-Cieslak/fai/releases/tag/v0.3.2).
+is a functional web framework for [Fai 0.3.3](https://github.com/Krzysztof-Cieslak/fai/releases/tag/v0.3.3).
 The Docker build compiles [the application](src/Main.fai) ahead of time with
 `fai build --locked --release`. The runtime image contains one native executable.
 It uses the default worker count, socket settings, and HTTP and TLS configuration.
@@ -18,13 +18,13 @@ key mounted at `/certs/server.crt` and `/certs/server.key`.
 | `GET /json/{count}?m=…` | Select the first `count` items, compute `price × quantity × m` per item, and return the full document with `Web.jsonUsing JsonDocument.encode`. `Web.gzip` negotiates compression per request at the default level. |
 | `POST /echo` | Return the received bytes through `Web.byteStream`, using the server's normal HTTP framing. |
 
-The delay handler builds a [delayed response](https://github.com/Krzysztof-Cieslak/fai/blob/v0.3.2/samples/HttpDelayedBody.fai)
+The delay handler builds a [delayed response](https://github.com/Krzysztof-Cieslak/fai/blob/v0.3.3/samples/HttpDelayedBody.fai)
 for each request and returns it with `Web.Halt`. The HTTP server waits for
 that request's timer before sending the response and handles framing and
 connection reuse. On eligible Linux connections it can release the handler
 stack during the wait.
 
-Fai's standard [JsonDocument](https://github.com/Krzysztof-Cieslak/fai/blob/v0.3.2/std/primitives/JsonDocument.fai)
+Fai's standard [JsonDocument](https://github.com/Krzysztof-Cieslak/fai/blob/v0.3.3/std/primitives/JsonDocument.fai)
 parser owns decoded keys and strings. Each POST parses a new document,
 checks for duplicate names and permutes its arrays at every depth.
 Web handles media types, request bodies, errors and response headers.

@@ -4,17 +4,6 @@ resolver-version = 1
 context = "shared"
 
 [[packages]]
-id = "p-32d0b7821231e3de63556622a0f45dcd0c5fc7184cc358daa7f17865f7a570f9"
-version = "0.1.0"
-manifest-fingerprint = "blake3:0fb92106a012e57667bf0ae77b1d55287002f36e926cd6692c7019cf2137f465"
-
-[packages.logical]
-path = "."
-
-[packages.source]
-path = "."
-
-[[packages]]
 id = "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52"
 version = "0.1.2"
 manifest-fingerprint = "blake3:1cc726d394a0781cebe5a23616b5e9322ffe2ebe3354c6c5fd4cefd8b3b01cea"
@@ -45,6 +34,17 @@ subdir = "packages/compression"
 git = "https://github.com/krzysztof-cieslak/fai.git"
 subdir = "packages/compression"
 rev = "sha1:d749c34c4c0e6932ad51c2d372ffa1411ddc886d"
+
+[[packages]]
+id = "p-7cf5032a802e309852d3f617418fe0b341ee224840f7fd1a7da9803b8e0e5556"
+version = "0.1.0"
+manifest-fingerprint = "blake3:4faf78502600a876c7c08a29dd3354bcb8249a523dfdd074228ba0160ab6fc19"
+
+[packages.logical]
+path = "."
+
+[packages.source]
+path = "."
 
 [[packages]]
 id = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
@@ -82,26 +82,26 @@ rev = "sha1:d749c34c4c0e6932ad51c2d372ffa1411ddc886d"
 id = "g-7eb45546b72174e1dc51725404a6c11a80219521769eb6967383521e5096b750"
 root = "."
 target = "aarch64-unknown-linux-gnu"
-root-package = "p-32d0b7821231e3de63556622a0f45dcd0c5fc7184cc358daa7f17865f7a570f9"
-input-fingerprint = "blake3:c2c0d8f100391bf994bc7e8f44066f860276f1025a8a48edc51cf430e701cfb8"
+root-package = "p-7cf5032a802e309852d3f617418fe0b341ee224840f7fd1a7da9803b8e0e5556"
+input-fingerprint = "blake3:02b6f01db49c619aba47daf59fb0c216938107ae7fc34f5b79a6586e2e987086"
 packages = [
-    "p-32d0b7821231e3de63556622a0f45dcd0c5fc7184cc358daa7f17865f7a570f9",
     "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52",
     "p-784992813d07b65bf4a74fffa2e3c0b84a2c76a1f1ac98b3f903dc1a2c91c8dc",
+    "p-7cf5032a802e309852d3f617418fe0b341ee224840f7fd1a7da9803b8e0e5556",
     "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442",
     "p-e09f975677c9d51b34ea442215ef567288d2dc998300f941486f61a5a2afa3e1",
 ]
 branches = []
-resolved-with = "0.3.2"
+resolved-with = "0.3.3"
 
 [[graphs.edges]]
-from = "p-32d0b7821231e3de63556622a0f45dcd0c5fc7184cc358daa7f17865f7a570f9"
+from = "p-7cf5032a802e309852d3f617418fe0b341ee224840f7fd1a7da9803b8e0e5556"
 alias = "json"
 kind = "normal"
 to = "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52"
 
 [[graphs.edges]]
-from = "p-32d0b7821231e3de63556622a0f45dcd0c5fc7184cc358daa7f17865f7a570f9"
+from = "p-7cf5032a802e309852d3f617418fe0b341ee224840f7fd1a7da9803b8e0e5556"
 alias = "web"
 kind = "normal"
 to = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
@@ -128,26 +128,26 @@ to = "p-e09f975677c9d51b34ea442215ef567288d2dc998300f941486f61a5a2afa3e1"
 id = "g-919abc5cc699cc5ac1f4baef9c03eb2f91fc153d8395856a61c5df9167668181"
 root = "."
 target = "x86_64-unknown-linux-gnu"
-root-package = "p-32d0b7821231e3de63556622a0f45dcd0c5fc7184cc358daa7f17865f7a570f9"
-input-fingerprint = "blake3:216add2d6ff31ccd5574ef226d3c6fc0c6f28277dea5849c7187a8546edb36ec"
+root-package = "p-7cf5032a802e309852d3f617418fe0b341ee224840f7fd1a7da9803b8e0e5556"
+input-fingerprint = "blake3:418a0b247a9592a32bc6d9e155b033e346ec5870849b729bac3e51ec18d4dad9"
 packages = [
-    "p-32d0b7821231e3de63556622a0f45dcd0c5fc7184cc358daa7f17865f7a570f9",
     "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52",
     "p-784992813d07b65bf4a74fffa2e3c0b84a2c76a1f1ac98b3f903dc1a2c91c8dc",
+    "p-7cf5032a802e309852d3f617418fe0b341ee224840f7fd1a7da9803b8e0e5556",
     "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442",
     "p-e09f975677c9d51b34ea442215ef567288d2dc998300f941486f61a5a2afa3e1",
 ]
 branches = []
-resolved-with = "0.3.2"
+resolved-with = "0.3.3"
 
 [[graphs.edges]]
-from = "p-32d0b7821231e3de63556622a0f45dcd0c5fc7184cc358daa7f17865f7a570f9"
+from = "p-7cf5032a802e309852d3f617418fe0b341ee224840f7fd1a7da9803b8e0e5556"
 alias = "json"
 kind = "normal"
 to = "p-6f076e5ae92cbdedd8d82634b99d0c1525259e6601a3883d4708e34d83498a52"
 
 [[graphs.edges]]
-from = "p-32d0b7821231e3de63556622a0f45dcd0c5fc7184cc358daa7f17865f7a570f9"
+from = "p-7cf5032a802e309852d3f617418fe0b341ee224840f7fd1a7da9803b8e0e5556"
 alias = "web"
 kind = "normal"
 to = "p-987d46482fc26a92a4e6b87f9ddec7aa9cde28b9e710463d7587b5f01f1c5442"
